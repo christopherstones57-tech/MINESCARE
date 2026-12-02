@@ -33,8 +33,18 @@ html, body {
 /* FreeMilk's preview adds its own "Made with FreeMilk" badge to the page as a
    `freemilk-badge` element at the end of <body>, over the bottom right corner.
    It is not part of the project, but it is in this document, so it is hidden
-   here — otherwise it covers the hotbar, the toasts and the splash text. */
-freemilk-badge { display: none !important; }
+   here — otherwise it covers the hotbar, the toasts and the splash text.
+   Safari shows the badge regardless of a rule in this sheet, so src/badge.js
+   takes the element itself out of the document. These rules are the second
+   line of defence: whatever the preview appends to <body> that the page did
+   not author is hidden, so a badge wrapped in a node of another name still
+   cannot paint over the game. */
+freemilk-badge,
+[class*="freemilk"],
+[id*="freemilk"],
+body > :not(#stage, #hud, script, style, link, meta, title) {
+  display: none !important;
+}
 
 /* The 3D canvas fills the panel and bleeds under the device's own chrome. */
 #stage {

@@ -2,6 +2,9 @@
 // Gameplay lives in scenes under src/scenes/.
 
 import * as THREE from 'three';
+// Takes the preview's badge out of the document; it has to run before the rest
+// builds the page, so it goes first.
+import './badge.js';
 import { SceneManager } from './scene.js';
 import { BootScene } from './scenes/BootScene.js';
 import { themeColor } from './theme.js';
