@@ -30,6 +30,12 @@ html, body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* FreeMilk's preview adds its own "Made with FreeMilk" badge to the page as a
+   `freemilk-badge` element at the end of <body>, over the bottom right corner.
+   It is not part of the project, but it is in this document, so it is hidden
+   here — otherwise it covers the hotbar, the toasts and the splash text. */
+freemilk-badge { display: none !important; }
+
 /* The 3D canvas fills the panel and bleeds under the device's own chrome. */
 #stage {
   position: fixed;
